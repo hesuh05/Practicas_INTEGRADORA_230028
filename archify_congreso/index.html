@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101523">
+  <title>Congreso NEXT 2026 · UTXJ | Bitácora</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101523;
+      --panel: #171f30;
+      --panel-soft: #1d2739;
+      --line: #2a354a;
+      --ink: #f3f5f8;
+      --muted: #a4afc0;
+      --lime: #d6f36a;
+      --cyan: #83e3e3;
+      --amber: #ffca7a;
+      --rose: #ff8e9b;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 1%, rgba(131, 227, 227, .12), transparent 34rem),
+        radial-gradient(ellipse at 5% 15%, rgba(214, 243, 106, .09), transparent 32rem),
+        var(--bg);
+      color: var(--ink);
+      font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 3px;
+    }
+    .wrap { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(164, 175, 192, .18);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 138px; height: 56px; object-fit: contain; }
+    .brand-copy { display: grid; line-height: 1.2; }
+    .brand-copy strong { letter-spacing: .12em; font-size: .83rem; }
+    .brand-copy span { color: var(--muted); font-size: .75rem; margin-top: 5px; }
+    .utxj-logo { width: 122px; height: 54px; object-fit: contain; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--lime);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      padding: 48px 0 32px;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2.2rem, 5.6vw, 4.7rem);
+      line-height: .99;
+      letter-spacing: -.055em;
+    }
+    h1 span { color: var(--lime); }
+    .intro { max-width: 720px; margin: 20px 0 0; color: #c1cad6; }
+    .student {
+      margin-top: 22px;
+      padding-left: 14px;
+      border-left: 2px solid var(--cyan);
+      color: #d9e1eb;
+      font-size: .91rem;
+    }
+    .student small { display: block; color: var(--muted); margin-top: 3px; }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin: 0 0 16px;
+    }
+    .section-heading h2 { margin: 0; font-size: clamp(1.35rem, 2.8vw, 2rem); letter-spacing: -.025em; }
+    .section-heading p { max-width: 570px; margin: 0; color: var(--muted); font-size: .87rem; }
+    .map-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(23, 31, 48, .84);
+      overflow: hidden;
+    }
+    .map-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .map-head strong { font-size: .9rem; }
+    .map-head a { color: var(--cyan); font-size: .82rem; text-decoration: none; }
+    .map-head a:hover { text-decoration: underline; }
+    .map-jumps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(16, 21, 35, .58);
+    }
+    .map-jumps-label {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .map-jumps a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(23, 31, 48, .9);
+      text-decoration: none;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+    .map-jumps a:hover {
+      transform: translateY(-2px);
+      border-color: var(--lime);
+      background: rgba(214, 243, 106, .08);
+    }
+    .map-jump-copy { min-width: 0; }
+    .map-jumps strong, .map-jumps small { display: block; }
+    .map-jumps strong { font-size: .74rem; }
+    .map-jumps small { margin-top: 2px; color: var(--muted); font-size: .65rem; }
+    .map-jumps a > span:last-child { color: var(--cyan); font-size: .68rem; font-weight: 800; white-space: nowrap; }
+    .map-panel iframe { display: block; width: 100%; height: 445px; border: 0; background: #101523; }
+    .result-count { margin: 0 0 12px; color: var(--muted); font-size: .82rem; }
+    .learning-path { padding: 38px 0 18px; }
+    .learning-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .learning-day {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(23, 31, 48, .82);
+      scroll-margin-top: 20px;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .learning-day.map-arrival {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 2px rgba(214, 243, 106, .28), 0 12px 36px rgba(214, 243, 106, .12);
+      animation: day-arrival 1.6s ease-out;
+    }
+    @keyframes day-arrival {
+      0% { transform: translateY(5px); }
+      35% { transform: translateY(0); }
+      100% { transform: translateY(0); }
+    }
+    .learning-day-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .learning-day h3 { margin: 0; color: var(--cyan); font-size: .88rem; }
+    .learning-day-count {
+      flex: 0 0 auto;
+      padding: 3px 9px;
+      border: 1px solid rgba(131, 227, 227, .25);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .68rem;
+    }
+    .learning-day-events { display: grid; gap: 8px; }
+    .learning-event {
+      overflow: hidden;
+      border-radius: 9px;
+      background: rgba(255,255,255,.035);
+    }
+    .learning-event[open] { background: rgba(255,255,255,.055); }
+    .learning-event summary {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 14px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      color: #e7edf4;
+      font-size: .82rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .learning-event summary::-webkit-details-marker { display: none; }
+    .learning-event summary::after { content: "+"; color: var(--cyan); font-size: 1.15rem; font-weight: 700; }
+    .learning-event[open] summary::after { content: "−"; }
+    .learning-event summary:hover { color: var(--cyan); }
+    .learning-thumb {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 58px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px;
+      background: linear-gradient(145deg, #32445a, #253044);
+      color: #cfdbdf;
+      font-size: .55rem;
+      text-align: center;
+    }
+    .learning-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .learning-link-copy { min-width: 0; }
+    .learning-link-title, .learning-link-meta { display: block; }
+    .learning-link-meta { margin-top: 3px; color: var(--muted); font-size: .72rem; }
+    .learning-link-type {
+      display: inline-flex;
+      margin-top: 5px;
+      padding: 2px 7px;
+      border: 1px solid rgba(214, 243, 106, .28);
+      border-radius: 999px;
+      background: rgba(214, 243, 106, .08);
+      color: var(--lime);
+      font-size: .63rem;
+      font-weight: 750;
+    }
+    .learning-event-content { padding: 1px 14px 14px 68px; }
+    .learning-event-content p { margin: 8px 0 0; color: #c6cfdb; font-size: .8rem; }
+    .learning-event-content .takeaway { margin: 2px 0 12px; }
+    .personal-reflections {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .reflection-block {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--cyan);
+      border-radius: 10px;
+      background: rgba(16, 21, 35, .58);
+    }
+    .reflection-block.goal { border-left-color: var(--lime); }
+    .reflection-block h4 {
+      margin: 0;
+      color: var(--cyan);
+      font-size: .72rem;
+      letter-spacing: .04em;
+    }
+    .reflection-block.goal h4 { color: var(--lime); }
+    .reflection-block ul {
+      margin: 7px 0 0;
+      padding-left: 18px;
+      color: #c6cfdb;
+      font-size: .78rem;
+    }
+    .reflection-block li + li { margin-top: 4px; }
+    .reflection-block p { margin-top: 7px; }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0 34px;
+      border-top: 1px solid rgba(164, 175, 192, .18);
+      color: var(--muted);
+      font-size: .75rem;
+    }
+    .takeaway {
+      margin-top: 18px;
+      padding: 17px;
+      border-left: 3px solid var(--lime);
+      border-radius: 0 12px 12px 0;
+      background: rgba(214, 243, 106, .07);
+      color: #e4e9d1;
+    }
+    .takeaway strong { display: block; margin-bottom: 5px; color: var(--lime); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+    @media (max-width: 860px) {
+      .hero { padding-top: 42px; }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 24px, 1180px); }
+      .topbar { gap: 10px; padding: 13px 0; }
+      .brand { gap: 8px; }
+      .brand img { width: 92px; height: 42px; }
+      .brand-copy strong { font-size: .68rem; }
+      .brand-copy span { font-size: .62rem; }
+      .utxj-logo { width: 82px; height: 38px; }
+      .learning-nav { grid-template-columns: 1fr; }
+      .learning-event-content { padding-left: 14px; }
+      .personal-reflections { grid-template-columns: 1fr; }
+      .map-jumps { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; }
+      .map-panel iframe { height: 390px; }
+      .footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .learning-day.map-arrival { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="fotos/congreso.png" alt="Congreso NEXT">
+        <div class="brand-copy"><strong>CONGRESO NEXT</strong><span>UTXJ · Bitácora de aprendizaje</span></div>
+      </div>
+      <img class="utxj-logo" src="fotos/utxj.png" alt="Universidad Tecnológica de Xicotepec de Juárez">
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Segundo Congreso · 23–27 noviembre 2026</p>
+          <h1>Ideas que conectan<br><span>tecnología y futuro.</span></h1>
+          <p class="intro">Un recorrido por las ponencias y talleres de la UTXJ, con conclusiones personales para consultar por fecha.</p>
+          <div class="student">Jesús Domínguez Ramírez<small>Ingeniería en Desarrollo y Gestión de Software · Cuatrimestre y Grupo: 10A · UTXJ</small></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="map-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">Vista general</p><h2 id="map-title">Ruta del Congreso NEXT</h2></div>
+          <p>Usa los botones de fecha justo encima del diagrama, o haz clic en un nodo, para saltar a las sesiones de ese día.</p>
+        </div>
+        <div class="map-panel">
+          <div class="map-head"><strong>Mapa interactivo · Archify</strong><a href="next-2026.html">Abrir mapa completo ↗</a></div>
+          <nav class="map-jumps" aria-label="Saltos directos a las sesiones de cada jornada">
+            <span class="map-jumps-label">IR DIRECTO A LAS SESIONES</span>
+            <a href="#day-2026-11-23" data-day-target="2026-11-23"><span class="map-jump-copy"><strong>Lunes · 23 nov</strong><small>6 sesiones</small></span><span>Ver ↓</span></a>
+            <a href="#day-2026-11-24" data-day-target="2026-11-24"><span class="map-jump-copy"><strong>Martes · 24 nov</strong><small>1 sesión</small></span><span>Ver ↓</span></a>
+            <a href="#day-2026-11-25" data-day-target="2026-11-25"><span class="map-jump-copy"><strong>Miércoles · 25 nov</strong><small>6 sesiones</small></span><span>Ver ↓</span></a>
+            <a href="#day-2026-11-26" data-day-target="2026-11-26"><span class="map-jump-copy"><strong>Jueves · 26 nov</strong><small>3 sesiones</small></span><span>Ver ↓</span></a>
+            <a href="#day-2026-11-27" data-day-target="2026-11-27"><span class="map-jump-copy"><strong>Viernes · 27 nov</strong><small>7 sesiones</small></span><span>Ver ↓</span></a>
+          </nav>
+          <iframe id="congress-map" src="next-2026.html" title="Mapa cronológico interactivo del Congreso NEXT 2026. Haz clic en una jornada para ir a sus sesiones." loading="lazy"></iframe>
+        </div>
+      </section>
+
+      <section class="learning-path" aria-labelledby="learning-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">Submenú de aprendizajes</p><h2 id="learning-title">Sesiones a las que asistí</h2></div>
+          <p>Abre cada tarjeta para ver la conclusión, tus puntos de interés y una meta personal, además de ponentes y sede.</p>
+        </div>
+        <p class="result-count">Incluye sesiones marcadas como retardo o inasistencia, y la charla de Héctor Manuel Pérez Urbina, que indicaste haber tomado aunque el sistema la marcó como entrada cerrada. Las duraciones disponibles se tomaron del Programa de Actividades.</p>
+        <nav id="learning-nav" class="learning-nav" aria-label="Navegar por ponencias y talleres a los que asistí"></nav>
+      </section>
+    </main>
+    <footer class="footer"><span>Congreso NEXT 2026 · UTXJ</span><span>Material gráfico copiado de <code>congreso_archify/</code>; los placeholders indican que no se encontró retrato.</span></footer>
+  </div>
+
+  <script>
+    const sessions = [
+      {id:"fecha-2016",day:"uncertain",date:"Domingo 27 de noviembre de 2016 (así aparece en el itinerario)",time:"10:30",format:"Conferencia magistral",title:"Conferencia magistral (título no especificado)",speakers:[{name:"Atleta Duilio Jared Carrillo González",photo:"fotos/duilio.jpg"}],place:"Cancha techada de la UTXJ",status:"pending",statusLabel:"Pendiente · ficha por confirmar",takeaway:"No se puede inferir un aprendizaje específico porque la ficha no incluye título ni descripción. Completa esta reflexión con el mensaje o ejemplo que recuerdes de la conferencia."},
+      {id:"pln-espanol",day:"2026-11-23",date:"Lunes 23 de noviembre de 2026",time:"09:00",format:"Conferencia magistral",title:"De las Palabras a la Inteligencia Artificial: PLN en Español",speakers:[{name:"Dr. Victor Giovanni Morales Trujillo",photo:"fotos/victor-morales.jpg"}],place:"Conferencia virtual",status:"closed",statusLabel:"Entrada cerrada · salida bloqueada",takeaway:"El procesamiento del lenguaje natural adapta técnicas de IA al español; los matices lingüísticos y la representatividad de los datos son parte del reto."},
+      {id:"ia-responsable",day:"2026-11-23",date:"Lunes 23 de noviembre de 2026",time:"10:00",duration:"1 hora",format:"Conferencia magistral",title:"Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa",speakers:[{name:"Dra. Yenny Villuendas-Rey",photo:"fotos/yenny-villuendas.jpg"}],place:"Conferencia virtual",status:"ok",statusLabel:"Entrada y salida registradas",takeaway:"Me quedó la idea de que una IA no es justa automáticamente. También hay que fijarse en a quién representa y entender por qué toma sus decisiones."},
+      {id:"ia-agentes",day:"2026-11-23",date:"Lunes 23 de noviembre de 2026",time:"11:00",duration:"1 hora",format:"Conferencia magistral",title:"No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás",speakers:[{name:"Mtra. Erika Vilches González",photo:"fotos/erika-vilches.jpg"}],place:"Conferencia virtual",status:"ok",statusLabel:"Entrada y salida registradas",takeaway:"Me llevé muchos consejos muy útiles y herramientas buenísimas que compartió. Me dieron ideas concretas para seguir aprendiendo y trabajar mejor con IA."},
+      {id:"ingenieria-social",day:"2026-11-23",date:"Lunes 23 de noviembre de 2026",time:"13:00",duration:"1 hora",format:"Conferencia magistral",title:"Hackeando Mentes: La ingeniería Social y su impacto en México",speakers:[{name:"MGTI Ricardo Luis Ignacio Sánchez",photo:"fotos/ricardo-sanchez.jpg"}],place:"Conferencia virtual",status:"ok",statusLabel:"Entrada y salida registradas",takeaway:"Me hizo pensar que algunos ataques empiezan tratando de engañar a las personas, no a las computadoras. Verificar antes de responder puede evitar problemas."},
+      {id:"ama-exgoogler",day:"2026-11-23",date:"Lunes 23 de noviembre de 2026",time:"14:00",format:"Conferencia magistral",title:"Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable",speakers:[{name:"Dr. Héctor Manuel Pérez Urbina",photo:"fotos/hector-perez.jpg"}],place:"Conferencia virtual",status:"closed",statusLabel:"Entrada cerrada · salida bloqueada",includeInLearning:true,takeaway:"Me motivó mucho conocer su trayectoria y me dio gusto ver que es mexicano. Sus palabras me fueron muy útiles justo por lo que estaba pasando en ese momento."},
+      {id:"ia-desarrollo-real",day:"2026-11-23",date:"Lunes 23 de noviembre de 2026",time:"15:00",format:"Conferencia magistral",title:"IA en entornos de desarrollo reales",speakers:[{name:"I.S.C. Irving Jahir Ramírez Flores",photo:"fotos/irving-ramirez.png"}],place:"Conferencia virtual",status:"closed",statusLabel:"Entrada cerrada · salida bloqueada",takeaway:"Al integrar IA en desarrollo real, conviene comprobar el código generado, su seguridad y su adecuación al problema, en lugar de aceptar sus sugerencias sin revisión."},
+      {id:"robot-multimodal",day:"2026-11-23",date:"Lunes 23 de noviembre de 2026",time:"16:00",duration:"1 hora",format:"Conferencia magistral",title:"Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration",speakers:[{name:"Mtro. Alexander Agudelo Cardenas",photo:"fotos/alexander-agudelo.png"}],place:"Conferencia virtual",status:"ok",statusLabel:"Entrada y salida registradas",takeaway:"Me pareció interesante que un robot pueda recibir indicaciones con palabras y aprender con ejemplos. Para hacerlo bien, tiene que entender lo que se le pide."},
+      {id:"datos-estrategia",day:"2026-11-23",date:"Lunes 23 de noviembre de 2026",time:"17:00",duration:"1 hora",format:"Conferencia magistral",title:"Análisis de datos para la toma de decisiones estratégicas",speakers:[{name:"Dra. Lesly Katherin Herrera Riveros",photo:"fotos/lesly-herrera.png"}],place:"Conferencia virtual",status:"ok",statusLabel:"Entrada y salida registradas",takeaway:"Me quedó claro que los datos ayudan a tomar decisiones, pero no hablan por sí solos. También hay que entender el contexto antes de sacar conclusiones."},
+      {id:"sonrisa",day:"2026-11-24",date:"Martes 24 de noviembre de 2026",time:"09:30",duration:"1 hora",format:"Conferencia magistral",title:"Qué nadie robe tu sonrisa",speakers:[{name:"Francisco Xavier Callejas Ramírez",photo:"fotos/francisco-xavier.jpg"}],place:"Cancha techada de la UTXJ",status:"ok",statusLabel:"Asistencia registrada",takeaway:"Me pareció muy inspirador y varias de sus palabras me resonaron mucho. Me hizo pensar en cómo seguir adelante con una actitud positiva, incluso cuando hay retos."},
+      {id:"marcha-humana",day:"2026-11-25",date:"Miércoles 25 de noviembre de 2026",time:"09:00",duration:"50 minutos",format:"Conferencia magistral",title:"Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales",speakers:[{name:"Dr. Juan Carlos González Islas",photo:"fotos/juan-carlos-gonzalez.png"}],place:"Centro Cultural Xicotepec",status:"ok",statusLabel:"Asistencia registrada",takeaway:"Me pareció interesante que la IA y los entornos virtuales puedan ayudar a estudiar cómo caminamos. Aun así, hay que revisar los resultados antes de sacar conclusiones."},
+      {id:"estado-ia",day:"2026-11-25",date:"Miércoles 25 de noviembre de 2026",time:"09:50",duration:"50 minutos",format:"Conferencia magistral",title:"Estado Actual de la Inteligencia Artificial",speakers:[{name:"Dr. Felix Agustín Castro Espinoza",photo:"fotos/felix-castro.jpg"}],place:"Centro Cultural Xicotepec",status:"late",statusLabel:"Inasistencia / retardo",takeaway:"Me quedó claro que la IA avanza rápido, pero todavía tiene límites. Por eso conviene conocerla y pensar cuándo sí vale la pena usarla."},
+      {id:"seguridad-ia",day:"2026-11-25",date:"Miércoles 25 de noviembre de 2026",time:"10:40",duration:"50 minutos",format:"Conferencia magistral",title:"Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial",speakers:[{name:"Ing. Sergio Cruz Molina",photo:"fotos/sergio-cruz.jpg"}],place:"Centro Cultural Xicotepec",status:"late",statusLabel:"Inasistencia / retardo",takeaway:"Entendí que la seguridad también tiene que avanzar junto con la IA. Hay que cuidar los datos y estar atentos a nuevas formas de riesgo."},
+      {id:"ml-salud",day:"2026-11-25",date:"Miércoles 25 de noviembre de 2026",time:"12:00",duration:"50 minutos",format:"Conferencia magistral",title:"Machine Learning: aplicaciones en la salud",speakers:[{name:"Dra. Abril Valeria Uriarte Arcia",photo:"fotos/abril-uriarte.jpg"}],place:"Centro Cultural Xicotepec",status:"ok",statusLabel:"Asistencia registrada",takeaway:"Entendí que el aprendizaje automático puede encontrar patrones en información de salud. Es una ayuda, pero las decisiones médicas también necesitan revisión profesional."},
+      {id:"diagnostico-aumentado",day:"2026-11-25",date:"Miércoles 25 de noviembre de 2026",time:"12:50",duration:"50 minutos",format:"Conferencia magistral",title:"La transición hacia el diagnóstico Médico Aumentado por IA",speakers:[{name:"Dr. Antonio Alarcón Paredes",photo:"fotos/antonio-alarcon.jpg"}],place:"Centro Cultural Xicotepec",status:"late",statusLabel:"Inasistencia / retardo",takeaway:"Me cayó muy bien y me inspiró. Su buen sentido del humor hizo más amena la charla y me hizo ver que el humor también es una buena estrategia para mantener la atención del público."},
+      {id:"apnea-sueno",day:"2026-11-25",date:"Miércoles 25 de noviembre de 2026",time:"13:40",duration:"50 minutos",format:"Conferencia magistral",title:"Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva",speakers:[{name:"Dr. Elías Jesús Ventura Molina",photo:"fotos/elias-ventura.jpg"}],place:"Centro Cultural Xicotepec",status:"ok",statusLabel:"Asistencia registrada",takeaway:"Me llamó la atención que la IA pueda ayudar a estudiar la apnea del sueño. La veo como un apoyo, pero cada caso debe revisarse con cuidado."},
+      {id:"scikit-1",day:"2026-11-26",date:"Jueves 26 de noviembre de 2026",time:"08:00",duration:"2 horas",format:"Taller",title:"De los Datos a la Predicción: Construcción de Modelos de Machine Learning con Scikit-Learn. I",speakers:[{name:"DCC Gerardo Acevedo Sánchez",photo:null},{name:"DCC Rodolfo Salgado Rivera",photo:null},{name:"Dr. Cornelio Yáñez Márquez",photo:null}],place:"Laboratorio de cómputo 2 - TI",status:"ok",statusLabel:"Asistencia registrada",takeaway:"Me quedó como aprendizaje que antes de entrenar un modelo hay que preparar bien los datos. Si esa parte falla, las predicciones también pueden salir mal."},
+      {id:"scikit-2",day:"2026-11-26",date:"Jueves 26 de noviembre de 2026",time:"11:00",duration:"2 horas",format:"Taller",title:"De los Datos a la Predicción: Construcción de Modelos de Machine Learning con Scikit-Learn. II",speakers:[{name:"D.C.C. Gerardo Acevedo Sánchez",photo:null},{name:"D.C.C. Rodolfo Salgado Rivera",photo:null},{name:"Dr. Cornelio Yáñez Márquez",photo:null}],place:"Laboratorio de cómputo 2 - TI",status:"ok",statusLabel:"Asistencia registrada",takeaway:"Entendí que entrenar un modelo no es suficiente: también hay que probarlo y ver en qué se equivoca para saber si realmente sirve."},
+      {id:"orbita-kids",day:"2026-11-26",date:"Jueves 26 de noviembre de 2026",time:"14:00",duration:"4 horas",format:"Taller",title:"Houston, tenemos un bug: pruebas automatizadas y observabilidad en una app real, caso de uso OrbitaKids",speakers:[{name:"Ing. René Jesús Nochebuena Guerrero",photo:null}],place:"Laboratorio de cómputo 1 - TI",status:"ok",statusLabel:"Asistencia registrada",takeaway:"Me quedó claro que probar una app ayuda a encontrar errores antes de que afecten a los usuarios. También sirve observar cómo se comporta cuando ya está funcionando."},
+      {id:"el-frenon",day:"2026-11-27",date:"Viernes 27 de noviembre de 2026",time:"09:00",duration:"30 minutos",format:"Conferencia magistral",title:"EL FRENÓN",speakers:[{name:"Duilio Jared Carrillo González",photo:"fotos/duilio.jpg"}],place:"Cancha techada de la UTXJ",status:"ok",statusLabel:"Asistencia registrada",takeaway:"Su historia me conmovió mucho. Saber que pudo salir adelante de una situación tan difícil me llenó de motivación y me hizo querer dar más de mí para enfrentar mis propios retos."},
+      {id:"ia-tu-sabes",day:"2026-11-27",date:"Viernes 27 de noviembre de 2026",time:"10:30",duration:"30 minutos",format:"Conferencia magistral",title:"IA- ¿tú sabes ?",speakers:[{name:"L.S.C.A. Raúl Eduardo Gonzalez Argote",photo:"fotos/raul-gonzalez.png"}],place:"Cancha techada de la UTXJ",status:"late",statusLabel:"Inasistencia / retardo",takeaway:"Me dejó pensando que usar IA no significa entenderla. Antes de confiar en una respuesta, conviene preguntarse si tiene sentido y de dónde viene."},
+      {id:"copilotos-aula",day:"2026-11-27",date:"Viernes 27 de noviembre de 2026",time:"11:10",duration:"30 minutos",format:"Conferencia magistral",title:"Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA",speakers:[{name:"Ing. Fernando Alberto Aguilar Cano",photo:"fotos/fernando-aguilar.jpg"}],place:"Cancha techada de la UTXJ",status:"late",statusLabel:"Inasistencia / retardo",takeaway:"Me parece que los copilotos pueden ayudar con el código, pero no deberían hacer el trabajo por uno. Hay que revisar sus respuestas y entender lo que entregamos."},
+      {id:"escuela-vienes",day:"2026-11-27",date:"Viernes 27 de noviembre de 2026",time:"12:45",duration:"45 minutos",format:"Conferencia magistral",title:"¿De qué escuela vienes?",speakers:[{name:"I.T.I.C. Rodolfo J. Cuevas Cabrera",photo:"fotos/rodolfo-cuevas.png"}],place:"Cancha techada de la UTXJ",status:"late",statusLabel:"Inasistencia / retardo",takeaway:"Me hizo pensar que la escuela de donde venimos forma parte de nuestro camino, pero no define hasta dónde podemos llegar."},
+      {id:"codigo-dato",day:"2026-11-27",date:"Viernes 27 de noviembre de 2026",time:"13:30",duration:"45 minutos",format:"Conferencia magistral",title:"Del Código al Dato: Construyendo la Tecnología del Futuro",speakers:[{name:"Ing. Uriel Arturo Leal Romero",photo:"fotos/uriel-leal.png"}],place:"Cancha techada de la UTXJ",status:"late",statusLabel:"Inasistencia / retardo",takeaway:"Entendí que el código también sirve para organizar y aprovechar datos, no solo para crear una app. Con datos bien trabajados se pueden construir mejores herramientas."},
+      {id:"personas-procesos",day:"2026-11-27",date:"Viernes 27 de noviembre de 2026",time:"14:15",duration:"45 minutos",format:"Conferencia magistral",title:"Más Allá del Producto: Personas, Procesos e Innovación",speakers:[{name:"I.T.I.C. Edith Calva Pacheco",photo:"fotos/edith-calva.png"}],place:"Cancha techada de la UTXJ",status:"late",statusLabel:"Inasistencia / retardo",takeaway:"Me quedó la idea de que una buena solución no depende solo del producto. También importan el equipo, la forma de trabajar y cómo se mejora."},
+      {id:"ecosistemas-digitales",day:"2026-11-27",date:"Viernes 27 de noviembre de 2026",time:"15:00",duration:"45 minutos",format:"Conferencia magistral",title:"Ecosistemas Digitales",speakers:[{name:"M.B.A. Perla Salcedo Sánchez",photo:"fotos/perla-salcedo.png"}],place:"Cancha techada de la UTXJ",status:"ok",statusLabel:"Asistencia registrada",takeaway:"Entendí que un ecosistema digital no es solo una app: también incluye personas y herramientas conectadas. Para que funcione, tienen que colaborar y confiar entre sí."}
+    ];
+
+    const learningReflections = {
+      "ia-responsable": {
+        interests: ["Cómo aparecen sesgos en los datos", "La importancia de explicar decisiones y representar a distintos grupos"],
+        goal: "Antes de usar IA en un proyecto, revisar quién queda representado y cómo se pueden justificar sus resultados."
+      },
+      "ia-agentes": {
+        interests: ["Consejos para trabajar con LLMs y agentes", "Herramientas prácticas que apoyan tareas de desarrollo"],
+        goal: "Probar una herramienta de IA en mi siguiente proyecto y revisar cada resultado antes de usarlo."
+      },
+      "ingenieria-social": {
+        interests: ["Cómo se aprovecha la confianza de las personas", "El impacto de la ingeniería social en México"],
+        goal: "Verificar enlaces y solicitudes antes de compartir datos, también en mis proyectos."
+      },
+      "ama-exgoogler": {
+        interests: ["Su trayectoria en tecnología y emprendimiento", "Sus consejos como profesional mexicano, que me fueron útiles en ese momento"],
+        goal: "Tomar uno de sus consejos y convertirlo en un paso concreto para avanzar en mis metas."
+      },
+      "robot-multimodal": {
+        interests: ["Combinar instrucciones en lenguaje natural con demostraciones", "Cómo un robot usa lo aprendido para navegar"],
+        goal: "Investigar más sobre navegación robótica multimodal y probar un ejemplo sencillo."
+      },
+      "datos-estrategia": {
+        interests: ["Qué datos ayudan a tomar decisiones", "Por qué hay que entender el contexto y no solo mirar números"],
+        goal: "Definir métricas útiles antes de agregar analítica a mi siguiente proyecto."
+      },
+      "sonrisa": {
+        interests: ["El mensaje de cuidar la alegría en momentos difíciles", "Cómo unas palabras pueden motivar a seguir adelante"],
+        goal: "Recordar esas palabras cuando enfrente una etapa complicada y no abandonar lo que me importa."
+      },
+      "marcha-humana": {
+        interests: ["Uso de IA para analizar el movimiento", "El apoyo de ambientes virtuales para observar la marcha"],
+        goal: "Investigar una aplicación de IA relacionada con la salud o el movimiento humano."
+      },
+      "estado-ia": {
+        interests: ["Qué puede hacer la IA actualmente", "Sus límites y la rapidez con que cambia"],
+        goal: "Seguir una fuente confiable de novedades y probar herramientas nuevas con criterio."
+      },
+      "seguridad-ia": {
+        interests: ["Nuevos riesgos al combinar IA y ciberseguridad", "La importancia de proteger los datos"],
+        goal: "Incluir revisión de permisos, datos y dependencias desde el inicio de mis proyectos."
+      },
+      "ml-salud": {
+        interests: ["Patrones que el aprendizaje automático puede encontrar en datos médicos", "La importancia de que un profesional revise los resultados"],
+        goal: "Aprender cómo evaluar un modelo de salud sin confundir una predicción con un diagnóstico."
+      },
+      "diagnostico-aumentado": {
+        interests: ["Usos de IA para apoyar diagnósticos médicos", "Cómo el humor puede ayudar a mantener la atención del público"],
+        goal: "Investigar más sobre diagnóstico asistido por IA y usar el humor con medida en mis exposiciones."
+      },
+      "apnea-sueno": {
+        interests: ["La IA aplicada a la apnea obstructiva del sueño", "Las señales que pueden ayudar en un estudio médico"],
+        goal: "Buscar una fuente confiable para entender mejor la apnea y cómo se detecta."
+      },
+      "scikit-1": {
+        interests: ["Preparar los datos antes de entrenar", "Los primeros pasos para convertir datos en predicciones"],
+        goal: "Usar Scikit-learn con un conjunto de datos de mi siguiente proyecto."
+      },
+      "scikit-2": {
+        interests: ["Probar el modelo con datos que no usó al entrenar", "Revisar errores antes de confiar en sus predicciones"],
+        goal: "Comparar al menos dos modelos y revisar sus errores antes de elegir uno."
+      },
+      "orbita-kids": {
+        interests: ["Automatización de pruebas", "Observar cómo se comporta una aplicación cuando ya está funcionando"],
+        goal: "Agregar pruebas automáticas y registros útiles al próximo proyecto que desarrolle."
+      },
+      "el-frenon": {
+        interests: ["La historia de superación del ponente", "La motivación que transmitió para esforzarse más"],
+        goal: "Convertir esa inspiración en hábitos constantes para dar más de mí en mis estudios."
+      },
+      "ia-tu-sabes": {
+        interests: ["La diferencia entre usar IA y comprenderla", "La importancia de revisar si una respuesta tiene sentido"],
+        goal: "Verificar lo que genere con IA y asegurarme de poder explicar lo que entregue."
+      },
+      "copilotos-aula": {
+        interests: ["Cómo los copilotos pueden apoyar al programar", "La importancia de entender el código y los algoritmos"],
+        goal: "Usar copilotos como apoyo, no como sustituto, y revisar personalmente el código."
+      },
+      "escuela-vienes": {
+        interests: ["Cómo la escuela forma parte de nuestro camino", "No dejar que el origen limite lo que podemos lograr"],
+        goal: "Seguir construyendo mi trayectoria y valorar lo que aprendo en mi escuela."
+      },
+      "codigo-dato": {
+        interests: ["La conexión entre programar y trabajar con datos", "El valor de organizar y aprovechar la información"],
+        goal: "Incluir análisis o visualización de datos en uno de mis próximos proyectos."
+      },
+      "personas-procesos": {
+        interests: ["La importancia de las personas y los procesos junto al producto", "La innovación como mejora del trabajo en equipo"],
+        goal: "Pedir retroalimentación más pronto y considerar a los usuarios desde el inicio."
+      },
+      "ecosistemas-digitales": {
+        interests: ["La relación entre herramientas, personas y servicios", "La colaboración y confianza entre sistemas"],
+        goal: "Documentar cómo se conectan las partes de mi próximo sistema y qué información comparten."
+      }
+    };
+
+    const learningNav = document.getElementById("learning-nav");
+    const mapFrame = document.getElementById("congress-map");
+    const dayByMapNode = {
+      lunes: "2026-11-23",
+      martes: "2026-11-24",
+      miercoles: "2026-11-25",
+      jueves: "2026-11-26",
+      viernes: "2026-11-27"
+    };
+    let mapDocument;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+
+    function photoMarkup(speaker, className) {
+      if (speaker.photo) {
+        return '<span class="' + className + '"><img src="' + escapeHtml(speaker.photo) + '" alt="Retrato de ' + escapeHtml(speaker.name) + '"></span>';
+      }
+      return '<span class="' + className + '" aria-label="Sin foto disponible">Sin foto<br>disponible</span>';
+    }
+
+    function renderLearningPath() {
+      const attended = sessions.filter(item => item.status === "ok" || item.status === "late" || item.includeInLearning);
+      const days = [...new Set(attended.map(item => item.day))];
+      learningNav.innerHTML = days.map(day => {
+        const daySessions = attended.filter(item => item.day === day);
+        const cards = daySessions.map(item => {
+          const firstPhoto = item.speakers.find(person => person.photo) || item.speakers[0];
+          const speakers = item.speakers.map(person => person.name).join(" · ");
+          const reflection = learningReflections[item.id];
+          if (!reflection) throw new Error("Faltan puntos de interés y meta personal para " + item.id + ".");
+          const interestPoints = reflection.interests.map(point => "<li>" + escapeHtml(point) + "</li>").join("");
+          return '<details class="learning-event"><summary>' +
+            photoMarkup(firstPhoto, "learning-thumb") +
+            '<span class="learning-link-copy"><span class="learning-link-title">' + escapeHtml(item.title) +
+            '</span><span class="learning-link-type">' + escapeHtml(item.format) +
+            '</span><span class="learning-link-meta">' + escapeHtml(item.duration ? item.time + ' · ' + item.duration : item.time) +
+            '</span></span></summary><div class="learning-event-content">' +
+            '<div class="takeaway"><strong>Conclusión personal</strong>' + escapeHtml(item.takeaway) + '</div>' +
+            '<div class="personal-reflections">' +
+            '<section class="reflection-block"><h4>Mis puntos de interés</h4><ul>' + interestPoints + '</ul></section>' +
+            '<section class="reflection-block goal"><h4>Mi meta personal</h4><p>' + escapeHtml(reflection.goal) + '</p></section>' +
+            '</div>' +
+            '<p><strong>Ponente(s):</strong> ' + escapeHtml(speakers) + '</p>' +
+            '<p><strong>Sede:</strong> ' + escapeHtml(item.place) + '</p>' +
+            '</div></details>';
+        }).join("");
+        return '<section id="day-' + escapeHtml(day) + '" class="learning-day"><div class="learning-day-heading"><h3>' +
+          escapeHtml(daySessions[0].date) + '</h3><span class="learning-day-count">' + daySessions.length +
+          (daySessions.length === 1 ? ' sesión' : ' sesiones') +
+          '</span></div><div class="learning-day-events">' + cards + '</div></section>';
+      }).join("");
+    }
+
+    renderLearningPath();
+
+    function jumpFromMap(event) {
+      const node = event.target.closest("[data-node-id]");
+      if (!node) return;
+
+      const day = dayByMapNode[node.getAttribute("data-node-id")];
+      if (!day) return;
+
+      jumpToDay(day);
+    }
+
+    function jumpFromDayLink(event) {
+      const link = event.target.closest("[data-day-target]");
+      if (!link) return;
+      event.preventDefault();
+      jumpToDay(link.getAttribute("data-day-target"));
+    }
+
+    function jumpToDay(day) {
+      const section = document.getElementById("day-" + day);
+      if (!section) {
+        console.error("No se encontró la sección de sesiones para " + day + ".");
+        return;
+      }
+
+      history.replaceState(null, "", "#" + section.id);
+      section.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      });
+      section.classList.remove("map-arrival");
+      window.requestAnimationFrame(() => section.classList.add("map-arrival"));
+      window.setTimeout(() => section.classList.remove("map-arrival"), 1800);
+
+      const firstSession = section.querySelector(".learning-event summary");
+      if (firstSession) firstSession.focus({ preventScroll: true });
+    }
+
+    function jumpFromMapKeydown(event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+
+      const node = event.target.closest("[data-node-id]");
+      if (!node || !dayByMapNode[node.getAttribute("data-node-id")]) return;
+
+      event.preventDefault();
+      jumpFromMap(event);
+    }
+
+    function connectMapNavigation() {
+      const doc = mapFrame.contentDocument;
+      if (!doc || doc === mapDocument) return;
+      doc.addEventListener("click", jumpFromMap, true);
+      doc.addEventListener("keydown", jumpFromMapKeydown, true);
+      mapDocument = doc;
+    }
+
+    document.querySelector(".map-jumps").addEventListener("click", jumpFromDayLink);
+    mapFrame.addEventListener("load", connectMapNavigation);
+    connectMapNavigation();
+  </script>
+</body>
+</html>
